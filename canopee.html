@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2c6a4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Canopée – Taux de couverture du sol</title>
+<style>
+:root{--vert:#2c6a4a;--vert2:#3f8a62;--vert-pale:#e3efe6;--creme:#f7f5ef;--texte:#1f251d;--gris:#6b7266;--ligne:#d9dccf;--rouge:#b0281e;--ocre:#b07a1c;--ocre-pale:#f4e9cf;--blanc:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--creme);color:var(--texte);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:20;background:var(--vert);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+header h1{font-size:1.05rem;margin:0;flex:1;line-height:1.2}
+header small{display:block;font-weight:400;opacity:.85;font-size:.78rem}
+nav.tabs{display:flex;gap:4px}
+nav.tabs button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:8px;padding:8px 10px;font:inherit;font-size:.9rem;cursor:pointer}
+nav.tabs button.on{background:#fff;color:var(--vert);font-weight:700}
+main{padding:14px 14px 60px;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--blanc);border:1px solid var(--ligne);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:1rem;margin:0}
+.muted{color:var(--gris)}.small{font-size:.85rem}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:#3c4339}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--ligne);border-radius:9px;background:#fff;color:var(--texte);width:100%}
+input[type=range]{padding:0;border:0;accent-color:var(--vert)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--vert2);outline-offset:0;border-color:var(--vert2)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 150px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--ligne);background:#fff;color:var(--texte);border-radius:10px;padding:12px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;text-decoration:none}
+.btn.primary{background:var(--vert);border-color:var(--vert);color:#fff}
+.btn.danger{color:var(--rouge)}
+.btn.sm{min-height:34px;padding:6px 10px;font-size:.85rem}
+.btn:disabled{opacity:.45;cursor:default}
+.seg{display:flex;border:1px solid var(--ligne);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;font:inherit;font-size:.88rem;padding:9px 6px;cursor:pointer;color:var(--texte)}
+.seg button+button{border-left:1px solid var(--ligne)}
+.seg button.on{background:var(--vert);color:#fff;font-weight:600}
+.drop{border:2px dashed var(--ligne);border-radius:12px;padding:22px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.drop.over{border-color:var(--vert2);background:var(--vert-pale)}
+.viewer{position:relative;background:#111;border-radius:10px;overflow:hidden;line-height:0}
+.viewer canvas{width:100%;height:auto;display:block}
+.result{display:flex;align-items:center;gap:16px}
+.big{font-size:2.6rem;font-weight:800;color:var(--vert);line-height:1;font-variant-numeric:tabular-nums}
+.bar{flex:1;height:14px;border-radius:7px;background:#e9e4d6;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--vert2),var(--vert));width:0;transition:width .25s}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.strip .th{flex:0 0 auto;width:74px;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;position:relative;background:#eee}
+.strip .th.on{border-color:var(--vert)}
+.strip .th img{width:100%;height:56px;object-fit:cover;display:block}
+.strip .th b{display:block;text-align:center;font-size:.75rem;padding:2px 0;background:#fff}
+.slider{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:.85rem}
+.slider output{font-variant-numeric:tabular-nums;font-weight:700;min-width:3.2em;text-align:right}
+.slider input{grid-column:1/3}
+details summary{cursor:pointer;font-weight:600;font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:7px 6px;border-bottom:1px solid var(--ligne);text-align:left;vertical-align:middle}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.03em;color:var(--gris)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td img{width:52px;height:40px;object-fit:cover;border-radius:5px;display:block}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--vert-pale);color:var(--vert)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--texte);color:#fff;padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+.tablewrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+  <h1>Canopée<small>Estimation du taux de couverture végétale</small></h1>
+  <nav class="tabs">
+    <button data-tab="mesure" class="on">Mesure</button>
+    <button data-tab="releves">Relevés <span id="nbRel"></span></button>
+  </nav>
+</header>
+
+<main id="tab-mesure">
+  <section class="card">
+    <h2>1. Photo</h2>
+    <div class="drop" id="drop">
+      <div class="muted small">Photo prise à la verticale, à ~1 m du sol, sans ombre portée de l'opérateur.</div>
+      <div class="row" style="width:100%">
+        <label class="btn primary">📷 Prendre une photo
+          <input type="file" accept="image/*" capture="environment" id="inCam" hidden>
+        </label>
+        <label class="btn">🖼️ Importer des images
+          <input type="file" accept="image/*" multiple id="inFiles" hidden>
+        </label>
+      </div>
+      <div class="muted small">… ou glisser-déposer des images ici</div>
+    </div>
+    <div class="strip hidden" id="strip"></div>
+  </section>
+
+  <section class="card hidden" id="cardRes">
+    <h2>2. Analyse</h2>
+    <div class="seg" id="vue">
+      <button data-v="orig">Original</button>
+      <button data-v="overlay" class="on">Superposition</button>
+      <button data-v="mask">Masque</button>
+    </div>
+    <div class="viewer"><canvas id="cv"></canvas></div>
+    <div class="result">
+      <div class="big" id="pct">–</div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+        <div class="bar"><i id="barFill"></i></div>
+        <div class="muted small" id="resInfo"></div>
+      </div>
+    </div>
+
+    <div class="seg" id="methode">
+      <button data-m="canopeo" class="on">Ratios R/G, B/G</button>
+      <button data-m="exg">ExG + seuil auto</button>
+    </div>
+
+    <div id="paramsCanopeo" class="slider">
+      <span>Sensibilité (seuil R/G et B/G)</span><output id="oP1"></output>
+      <input type="range" id="rP1" min="0.80" max="1.20" step="0.01">
+    </div>
+    <details id="paramsAvances">
+      <summary>Paramètres avancés</summary>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+        <div class="slider"><span>P1 – seuil R/G</span><output id="oP1b"></output><input type="range" id="rP1b" min="0.80" max="1.20" step="0.01"></div>
+        <div class="slider"><span>P2 – seuil B/G</span><output id="oP2"></output><input type="range" id="rP2" min="0.80" max="1.20" step="0.01"></div>
+        <div class="slider"><span>P3 – indice d'excès de vert min. (2G−R−B)</span><output id="oP3"></output><input type="range" id="rP3" min="0" max="60" step="1"></div>
+        <button class="btn sm" id="btnReset" type="button">Valeurs par défaut (0,95 / 0,95 / 20)</button>
+      </div>
+    </details>
+    <div id="paramsExg" class="slider hidden">
+      <span>Ajustement du seuil automatique (Otsu)</span><output id="oOff"></output>
+      <input type="range" id="rOff" min="-40" max="40" step="1">
+    </div>
+    <div class="slider">
+      <span>Zone analysée (recadrage central)</span><output id="oCrop"></output>
+      <input type="range" id="rCrop" min="30" max="100" step="5">
+    </div>
+  </section>
+
+  <section class="card hidden" id="cardSave">
+    <h2>3. Enregistrer le relevé</h2>
+    <div class="row">
+      <label class="f">Parcelle / essai<input id="fParcelle" list="dlParcelles" placeholder="ex. P12 – Couvert d'interculture"></label>
+      <label class="f">Modalité<input id="fModalite" list="dlModalites" placeholder="ex. Mélange A"></label>
+    </div>
+    <div class="row">
+      <label class="f">Répétition / placette<input id="fRep" placeholder="ex. R1"></label>
+      <label class="f">Date<input type="date" id="fDate"></label>
+    </div>
+    <label class="f">Commentaire<input id="fNote" placeholder="stade, observations…"></label>
+    <div class="row">
+      <button class="btn" id="btnGps" type="button">📍 Position GPS</button>
+      <span class="muted small" id="gpsInfo" style="align-self:center"></span>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="btnSave" type="button">Enregistrer cette image</button>
+      <button class="btn hidden" id="btnSaveAll" type="button">Enregistrer toutes (<span id="nbQ"></span>)</button>
+    </div>
+    <datalist id="dlParcelles"></datalist><datalist id="dlModalites"></datalist>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>Comment ça marche ?</summary>
+      <div class="small" style="margin-top:8px">
+        <p>Chaque pixel est classé « végétation verte » s'il vérifie simultanément&nbsp;:
+        <b>R/G &lt; P1</b>, <b>B/G &lt; P2</b> et <b>2G − R − B &gt; P3</b>
+        (méthode par ratios de couleurs, valeurs usuelles P1 = P2 = 0,95 et P3 = 20).
+        Le taux de couverture est la part de pixels verts dans la zone analysée.</p>
+        <p>Baisser la sensibilité exclut les pixels peu verts (sol, résidus) ; l'augmenter inclut la végétation sénescente ou à l'ombre.
+        La méthode <i>ExG + seuil auto</i> calcule l'indice d'excès de vert normalisé et choisit le seuil par la méthode d'Otsu : utile sous éclairage variable.</p>
+        <p>Conseils : photographier à hauteur constante, éviter le plein soleil de midi (ombres fortes) et les reflets ; vérifier visuellement le masque.</p>
+        <p class="muted">Toutes les données restent sur cet appareil (stockage local du navigateur). Exportez en CSV pour les conserver.</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<main id="tab-releves" class="hidden">
+  <section class="card">
+    <div class="row" style="align-items:end">
+      <label class="f">Filtrer par parcelle<select id="filtre"><option value="">Toutes</option></select></label>
+      <button class="btn" id="btnCsv" type="button">⬇️ Export CSV</button>
+      <button class="btn danger" id="btnClear" type="button">Tout effacer</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Synthèse par parcelle × modalité</h2>
+    <div class="tablewrap"><table id="tSynth"></table></div>
+  </section>
+  <section class="card">
+    <h2>Détail des relevés</h2>
+    <div class="tablewrap"><table id="tRel"></table></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const MAXPX = 1200;            // taille max de travail (côté le plus long)
+const KEY = 'canopee.releves.v1';
+const DEF = {p1:.95, p2:.95, p3:20, off:0, crop:100, methode:'canopeo'};
+const P = Object.assign({}, DEF, JSON.parse(localStorage.getItem('canopee.params') || '{}'));
+let vue = 'overlay';
+let queue = [];   // {name, img(ImageData), w,h, thumb, res}
+let cur = -1;
+let gps = null;
+
+/* ---------- utilitaires ---------- */
+const fmt = (x, d=1) => Number.isFinite(x) ? x.toFixed(d).replace('.', ',') : '–';
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2200); }
+function saveParams(){ localStorage.setItem('canopee.params', JSON.stringify(P)); }
+function loadRel(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } }
+function storeRel(a){
+  try { localStorage.setItem(KEY, JSON.stringify(a)); return true; }
+  catch(e){ toast('Stockage plein : exportez puis effacez des relevés'); return false; }
+}
+function mean(a){ return a.reduce((s,x)=>s+x,0)/a.length; }
+function sd(a){ if(a.length<2) return NaN; const m=mean(a); return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1)); }
+function esc(s){ return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ---------- chargement des images ---------- */
+function loadFile(file){
+  return new Promise((ok, ko) => {
+    const url = URL.createObjectURL(file);
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, MAXPX / Math.max(im.naturalWidth, im.naturalHeight));
+      const w = Math.round(im.naturalWidth*k), h = Math.round(im.naturalHeight*k);
+      const c = document.createElement('canvas'); c.width=w; c.height=h;
+      const x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
+      const tc = document.createElement('canvas'); const tk = 160/Math.max(w,h);
+      tc.width=Math.round(w*tk); tc.height=Math.round(h*tk);
+      tc.getContext('2d').drawImage(c,0,0,tc.width,tc.height);
+      URL.revokeObjectURL(url);
+      ok({name:file.name || 'photo.jpg', img:x.getImageData(0,0,w,h), w, h, thumb:tc.toDataURL('image/jpeg',.7), res:null});
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); ko(new Error('Image illisible : '+file.name)); };
+    im.src = url;
+  });
+}
+async function addFiles(files){
+  files = [...files].filter(f => f.type.startsWith('image/'));
+  if(!files.length) return;
+  for(const f of files){
+    try { queue.push(await loadFile(f)); } catch(e){ toast(e.message); }
+  }
+  select(queue.length - 1);
+}
+
+/* ---------- analyse ---------- */
+function cropRect(w, h){
+  const k = P.crop/100, cw = Math.round(w*k), ch = Math.round(h*k);
+  return {x0:Math.floor((w-cw)/2), y0:Math.floor((h-ch)/2), x1:Math.floor((w-cw)/2)+cw, y1:Math.floor((h-ch)/2)+ch};
+}
+function otsu(hist, total){
+  let sum=0; for(let i=0;i<hist.length;i++) sum+=i*hist[i];
+  let sB=0, wB=0, best=0, thr=0;
+  for(let i=0;i<hist.length;i++){
+    wB+=hist[i]; if(!wB) continue;
+    const wF=total-wB; if(!wF) break;
+    sB+=i*hist[i];
+    const mB=sB/wB, mF=(sum-sB)/wF, v=wB*wF*(mB-mF)**2;
+    if(v>best){ best=v; thr=i; }
+  }
+  return thr;
+}
+function analyse(q){
+  const {img, w, h} = q, d = img.data;
+  const mask = new Uint8Array(w*h);
+  const r = cropRect(w, h);
+  let n = 0, tot = 0, thrInfo = '';
+  if(P.methode === 'canopeo'){
+    const p1=P.p1, p2=P.p2, p3=P.p3;
+    for(let y=r.y0;y<r.y1;y++) for(let x=r.x0;x<r.x1;x++){
+      const i=y*w+x, j=i*4, R=d[j], G=d[j+1], B=d[j+2];
+      tot++;
+      if(R < p1*G && B < p2*G && (2*G-R-B) > p3){ mask[i]=1; n++; }
+    }
+    thrInfo = `P1 ${fmt(p1,2)} · P2 ${fmt(p2,2)} · P3 ${p3}`;
+  } else {
+    // ExG normalisé = 2g - r - b (coordonnées chromatiques), ramené sur 0..255
+    const ex = new Uint8Array(w*h), hist = new Uint32Array(256);
+    for(let y=r.y0;y<r.y1;y++) for(let x=r.x0;x<r.x1;x++){
+      const i=y*w+x, j=i*4, R=d[j], G=d[j+1], B=d[j+2], s=R+G+B || 1;
+      const v = (2*G - R - B)/s;            // -1..2
+      const b = Math.max(0, Math.min(255, Math.round((v+1)/3*255)));
+      ex[i]=b; hist[b]++; tot++;
+    }
+    let t = otsu(hist, tot) + P.off;
+    t = Math.max(0, Math.min(255, t));
+    for(let y=r.y0;y<r.y1;y++) for(let x=r.x0;x<r.x1;x++){
+      const i=y*w+x; if(ex[i] > t){ mask[i]=1; n++; }
+    }
+    thrInfo = `Seuil ExG ${fmt(t/255*3-1,3)}` + (P.off ? ` (Otsu ${P.off>0?'+':''}${P.off})` : ' (Otsu)');
+  }
+  q.res = {cover: 100*n/tot, n, tot, mask, rect:r, thrInfo, methode:P.methode,
+           params: P.methode==='canopeo' ? {p1:P.p1,p2:P.p2,p3:P.p3} : {offset:P.off}, crop:P.crop};
+  return q.res;
+}
+
+/* ---------- rendu ---------- */
+const cv = $('#cv'), cx = cv.getContext('2d');
+function render(){
+  const q = queue[cur]; if(!q) return;
+  const res = q.res || analyse(q);
+  const {w, h, img} = q; cv.width=w; cv.height=h;
+  const out = cx.createImageData(w, h), s=img.data, o=out.data, m=res.mask, r=res.rect;
+  for(let i=0, n=w*h; i<n; i++){
+    const j=i*4, x=i%w, y=(i/w)|0, inZ = x>=r.x0 && x<r.x1 && y>=r.y0 && y<r.y1;
+    if(vue==='orig'){ o[j]=s[j]; o[j+1]=s[j+1]; o[j+2]=s[j+2]; }
+    else if(vue==='mask'){ const v = m[i]?255:0; o[j]=o[j+1]=o[j+2]= inZ ? v : 60; }
+    else { // superposition : végétation en vert vif, reste assombri
+      if(m[i]){ o[j]=s[j]*.3; o[j+1]=Math.min(255, s[j+1]*.4+150); o[j+2]=s[j+2]*.3; }
+      else { const g=(s[j]*.3+s[j+1]*.59+s[j+2]*.11)*(inZ?.6:.3); o[j]=o[j+1]=o[j+2]=g; }
+    }
+    o[j+3]=255;
+  }
+  cx.putImageData(out, 0, 0);
+  if(P.crop < 100){
+    cx.strokeStyle='#ffd24a'; cx.lineWidth=Math.max(2, w/300); cx.setLineDash([12,8]);
+    cx.strokeRect(r.x0, r.y0, r.x1-r.x0, r.y1-r.y0); cx.setLineDash([]);
+  }
+  $('#pct').textContent = fmt(res.cover) + ' %';
+  $('#barFill').style.width = res.cover.toFixed(1)+'%';
+  $('#resInfo').textContent = `${res.n.toLocaleString('fr')} / ${res.tot.toLocaleString('fr')} pixels verts · ${res.thrInfo}`;
+  renderStrip();
+}
+function renderStrip(){
+  const st = $('#strip');
+  st.classList.toggle('hidden', queue.length < 2);
+  st.innerHTML = queue.map((q,i) => `<div class="th ${i===cur?'on':''}" data-i="${i}"><img src="${q.thumb}" alt=""><b>${q.res?fmt(q.res.cover)+' %':'…'}</b></div>`).join('');
+  $('#btnSaveAll').classList.toggle('hidden', queue.length < 2);
+  $('#nbQ').textContent = queue.length;
+}
+function select(i){
+  cur = i;
+  $('#cardRes').classList.remove('hidden'); $('#cardSave').classList.remove('hidden');
+  render();
+}
+function reanalyseAll(){ queue.forEach(q => q.res = null); saveParams(); syncUI(); render(); }
+
+/* ---------- interface paramètres ---------- */
+function syncUI(){
+  $('#rP1').value = P.p1; $('#oP1').textContent = fmt(P.p1,2);
+  $('#rP1b').value = P.p1; $('#oP1b').textContent = fmt(P.p1,2);
+  $('#rP2').value = P.p2; $('#oP2').textContent = fmt(P.p2,2);
+  $('#rP3').value = P.p3; $('#oP3').textContent = P.p3;
+  $('#rOff').value = P.off; $('#oOff').textContent = (P.off>0?'+':'')+P.off;
+  $('#rCrop').value = P.crop; $('#oCrop').textContent = P.crop+' %';
+  const c = P.methode==='canopeo';
+  $('#paramsCanopeo').classList.toggle('hidden', !c);
+  $('#paramsAvances').classList.toggle('hidden', !c);
+  $('#paramsExg').classList.toggle('hidden', c);
+  $$('#methode button').forEach(b => b.classList.toggle('on', b.dataset.m===P.methode));
+}
+let raf = 0;
+function onParam(fn){ return e => { fn(+e.target.value); queue.forEach(q => q.res=null); cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ saveParams(); syncUI(); render(); }); }; }
+$('#rP1').addEventListener('input', onParam(v => { P.p1=v; P.p2=v; }));
+$('#rP1b').addEventListener('input', onParam(v => P.p1=v));
+$('#rP2').addEventListener('input', onParam(v => P.p2=v));
+$('#rP3').addEventListener('input', onParam(v => P.p3=v));
+$('#rOff').addEventListener('input', onParam(v => P.off=v));
+$('#rCrop').addEventListener('input', onParam(v => P.crop=v));
+$('#btnReset').onclick = () => { Object.assign(P, {p1:DEF.p1,p2:DEF.p2,p3:DEF.p3}); reanalyseAll(); };
+$$('#methode button').forEach(b => b.onclick = () => { P.methode=b.dataset.m; reanalyseAll(); });
+$$('#vue button').forEach(b => b.onclick = () => { vue=b.dataset.v; $$('#vue button').forEach(x=>x.classList.toggle('on',x===b)); render(); });
+$('#strip').onclick = e => { const t=e.target.closest('.th'); if(t) select(+t.dataset.i); };
+
+/* ---------- entrées fichiers ---------- */
+$('#inCam').onchange = e => { addFiles(e.target.files); e.target.value=''; };
+$('#inFiles').onchange = e => { addFiles(e.target.files); e.target.value=''; };
+const drop = $('#drop');
+['dragenter','dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+document.addEventListener('paste', e => { const f=[...(e.clipboardData?.files||[])]; if(f.length) addFiles(f); });
+
+/* ---------- GPS ---------- */
+$('#btnGps').onclick = () => {
+  if(!navigator.geolocation){ toast('Géolocalisation indisponible'); return; }
+  $('#gpsInfo').textContent = 'Recherche…';
+  navigator.geolocation.getCurrentPosition(p => {
+    gps = {lat:+p.coords.latitude.toFixed(6), lon:+p.coords.longitude.toFixed(6), acc:Math.round(p.coords.accuracy)};
+    $('#gpsInfo').textContent = `${gps.lat}, ${gps.lon} (±${gps.acc} m)`;
+  }, err => { $('#gpsInfo').textContent = 'Position indisponible ('+err.message+')'; }, {enableHighAccuracy:true, timeout:15000});
+};
+
+/* ---------- enregistrement ---------- */
+$('#fDate').value = new Date().toISOString().slice(0,10);
+function maskThumb(q){
+  const k = 160/Math.max(q.w,q.h), w=Math.round(q.w*k), h=Math.round(q.h*k);
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  const x=c.getContext('2d'), id=x.createImageData(w,h);
+  for(let yy=0;yy<h;yy++) for(let xx=0;xx<w;xx++){
+    const v = q.res.mask[Math.floor(yy/k)*q.w + Math.floor(xx/k)] ? 255 : 0, j=(yy*w+xx)*4;
+    id.data[j]=id.data[j+1]=id.data[j+2]=v; id.data[j+3]=255;
+  }
+  x.putImageData(id,0,0); return c.toDataURL('image/png');
+}
+function record(q, rep){
+  const res = q.res || analyse(q);
+  return {
+    id: Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    date: $('#fDate').value, horodatage: new Date().toISOString(),
+    parcelle: $('#fParcelle').value.trim(), modalite: $('#fModalite').value.trim(),
+    rep, note: $('#fNote').value.trim(),
+    fichier: q.name, couverture: +res.cover.toFixed(2),
+    methode: res.methode, params: res.params, recadrage: res.crop,
+    lat: gps?.lat ?? null, lon: gps?.lon ?? null, precision_m: gps?.acc ?? null,
+    thumb: q.thumb, mthumb: maskThumb(q)
+  };
+}
+function save(list){
+  const all = loadRel();
+  // répétition incrémentée par image si elle se termine par un nombre (R1, R2, …)
+  const rep=$('#fRep'), base=rep.value.trim(), m=base.match(/^(.*?)(\d+)$/);
+  const recs = list.map((q,i) => record(q, m ? m[1]+(+m[2]+i) : base));
+  if(!storeRel(all.concat(recs))) return;
+  toast(recs.length>1 ? `${recs.length} relevés enregistrés` : `Relevé enregistré : ${fmt(recs[0].couverture)} %`);
+  if(m) rep.value = m[1] + (+m[2] + recs.length);
+  refreshLists();
+}
+$('#btnSave').onclick = () => { if(queue[cur]) save([queue[cur]]); };
+$('#btnSaveAll').onclick = () => { if(queue.length) save(queue); };
+
+/* ---------- relevés ---------- */
+function refreshLists(){
+  const all = loadRel();
+  $('#nbRel').textContent = all.length ? `(${all.length})` : '';
+  const parc = [...new Set(all.map(r=>r.parcelle).filter(Boolean))].sort();
+  const mod = [...new Set(all.map(r=>r.modalite).filter(Boolean))].sort();
+  $('#dlParcelles').innerHTML = parc.map(p=>`<option value="${esc(p)}">`).join('');
+  $('#dlModalites').innerHTML = mod.map(p=>`<option value="${esc(p)}">`).join('');
+  const f = $('#filtre'), v = f.value;
+  f.innerHTML = '<option value="">Toutes</option>' + parc.map(p=>`<option ${p===v?'selected':''}>${esc(p)}</option>`).join('');
+}
+function renderReleves(){
+  refreshLists();
+  const fv = $('#filtre').value;
+  const all = loadRel().filter(r => !fv || r.parcelle===fv);
+  // synthèse
+  const g = new Map();
+  all.forEach(r => { const k = (r.parcelle||'—')+'\u0000'+(r.modalite||'—'); (g.get(k) || g.set(k,[]).get(k)).push(r.couverture); });
+  const rows = [...g.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+  $('#tSynth').innerHTML = rows.length
+    ? `<tr><th>Parcelle</th><th>Modalité</th><th class="n">n</th><th class="n">Moyenne</th><th class="n">Écart-type</th><th class="n">Min – Max</th></tr>` +
+      rows.map(([k,v]) => { const [p,m]=k.split('\u0000'); return `<tr><td>${esc(p)}</td><td>${esc(m)}</td><td class="n">${v.length}</td><td class="n"><b>${fmt(mean(v))} %</b></td><td class="n">${fmt(sd(v))}</td><td class="n">${fmt(Math.min(...v))} – ${fmt(Math.max(...v))}</td></tr>`; }).join('')
+    : `<tr><td class="muted">Aucun relevé enregistré.</td></tr>`;
+  // détail
+  $('#tRel').innerHTML = all.length
+    ? `<tr><th>Photo</th><th>Masque</th><th>Date</th><th>Parcelle</th><th>Modalité</th><th>Rép.</th><th class="n">Couv.</th><th></th></tr>` +
+      all.slice().reverse().map(r => `<tr>
+        <td><img src="${r.thumb}" alt=""></td><td><img src="${r.mthumb}" alt=""></td>
+        <td>${esc(r.date)}</td><td>${esc(r.parcelle)}</td><td>${esc(r.modalite)}</td><td>${esc(r.rep)}</td>
+        <td class="n"><span class="pill">${fmt(r.couverture)} %</span></td>
+        <td><button class="btn sm danger" data-del="${r.id}" title="Supprimer">✕</button></td></tr>`).join('')
+    : '';
+}
+$('#tRel').onclick = e => {
+  const id = e.target.closest('[data-del]')?.dataset.del; if(!id) return;
+  if(!confirm('Supprimer ce relevé ?')) return;
+  storeRel(loadRel().filter(r => r.id !== id)); renderReleves();
+};
+$('#filtre').onchange = renderReleves;
+$('#btnClear').onclick = () => {
+  if(!loadRel().length) return;
+  if(confirm('Effacer définitivement tous les relevés de cet appareil ?')){ storeRel([]); renderReleves(); }
+};
+$('#btnCsv').onclick = () => {
+  const fv = $('#filtre').value, all = loadRel().filter(r => !fv || r.parcelle===fv);
+  if(!all.length){ toast('Aucun relevé à exporter'); return; }
+  const cols = ['date','horodatage','parcelle','modalite','rep','couverture','methode','p1','p2','p3','offset_otsu','recadrage','fichier','lat','lon','precision_m','note'];
+  const cell = v => { v = v ?? ''; if(typeof v==='number') return String(v).replace('.', ','); v=String(v); return /[;"\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
+  const lines = [cols.join(';')].concat(all.map(r => cols.map(c => cell(
+    c==='p1'||c==='p2'||c==='p3' ? r.params?.[c] : c==='offset_otsu' ? r.params?.offset : r[c])).join(';')));
+  const blob = new Blob(['﻿'+lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `canopee_releves_${new Date().toISOString().slice(0,10)}.csv`; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+};
+
+/* ---------- onglets ---------- */
+$$('nav.tabs button').forEach(b => b.onclick = () => {
+  $$('nav.tabs button').forEach(x => x.classList.toggle('on', x===b));
+  $('#tab-mesure').classList.toggle('hidden', b.dataset.tab!=='mesure');
+  $('#tab-releves').classList.toggle('hidden', b.dataset.tab!=='releves');
+  if(b.dataset.tab==='releves') renderReleves();
+  window.scrollTo(0,0);
+});
+
+syncUI(); refreshLists();
+})();
+</script>
+</body>
+</html>
