@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon bilan humique</title>
-<meta name="claude:search" content="Calculateur de bilan humique d'une parcelle agricole, selon la méthode du guide Cavac. On saisit le sol, l'analyse de terre, la rotation avec rendements, couverts ou dérobées, amendements organiques et travail du sol ; l'outil calcule les entrées et sorties d'humus campagne par campagne. Une rotation simulée se construit en parallèle pour comparer. Aussi appelé simulateur de stock d'humus ou bilan de matière organique.">
+<meta name="claude:search" content="Calculateur de bilan humique d'une parcelle agricole, selon la méthode du guide Cavac. On saisit le sol, l'analyse de terre, la rotation avec rendements, couverts, dérobées ou CIVE, amendements organiques et travail du sol ; l'outil calcule les entrées et sorties d'humus campagne par campagne. Une rotation simulée se construit en parallèle pour comparer. Aussi appelé simulateur de stock d'humus ou bilan de matière organique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
@@ -120,6 +120,7 @@ header p{margin:2px 0 0;color:#e3f1d3;max-width:60ch}
 .mini{min-width:44px;padding:0 10px;font-size:14px}
 .g4{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;align-items:end}
 .g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.cvb{display:grid;gap:10px;border-top:1px dashed var(--ligne);border-bottom:1px dashed var(--ligne);padding-block:10px}
 .calc{background:var(--fond);border-radius:10px;padding:10px 12px;font-size:14px;display:grid;gap:2px}
 .calc div{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:6px;align-items:baseline}
 .calc i{font-style:normal;color:var(--mute);font-size:13px}
@@ -178,7 +179,8 @@ header p{margin:2px 0 0;color:#e3f1d3;max-width:60ch}
   <details class="refs">
    <summary>Méthode et références utilisées</summary>
    <p>Mêmes formules que le guide méthodique et la fiche de calcul Cavac : [A] terre fine = profondeur × 10 000 × (1 – cailloux) × densité ; [B] carbone = MO × [A] / 1,72 ; [C] humus = [B] × 0,85 ; [E] pertes = [A] × MO × K2 / 100 × 1 000. Par campagne : I = racines × K1 + aérien restitué × K1 + couvert ; II = dose × MO du produit × k1 ; III = [E] × coefficient de travail du sol ; IV = I + II – III.</p>
-   <p>Matière sèche estimée à partir du rendement : grain = rendement / 10 × (1 – humidité) ; résidus aériens = grain × (1 – IR) / IR ; racines + exsudats = (grain + résidus) / rapport aérien/racines × 1,57. Rapports aérien/racines de Bolinder et al. (2007) : céréales 7,4 (aussi retenu pour colza, tournesol et lin, faute de valeur propre), maïs 5,6, légumineuses 5,2, fourrages 1,6 (retenu pour les dérobées de RGI : hypothèse à confirmer). Exsudats : 0,57 × les racines (Balesdent et al., 2011). Pomme de terre : tubercules 74 %, fanes 24 %, racines 2,5 % de la biomasse (Bolinder et al., 2015), MS des tubercules 21 %. Maïs ensilage et dérobées : partie aérienne exportée. Luzerne : valeurs fixes de la formation. Humidités et indices de récolte : valeurs usuelles retenues. Sans rendement saisi, le rendement type sert de valeur par défaut ; vous pouvez saisir directement vos MS. K2 selon la grille de la formation (calcaire &gt; 5 % : 0,45 ; 1,5 à 5 % : 0,7 ; sinon selon la texture), à valider avec l'agro-calculette K2 d'Aurea. Couverts : valeurs de la méthode MERCI. Produits organiques : références AMG.</p>
+   <p>Matière sèche estimée à partir du rendement : grain = rendement / 10 × (1 – humidité) ; résidus aériens = grain × (1 – IR) / IR ; racines + exsudats = (grain + résidus) / rapport aérien/racines × 1,57. Rapports aérien/racines de Bolinder et al. (2007) : céréales 7,4 (aussi retenu pour colza, tournesol et lin, faute de valeur propre), maïs 5,6, légumineuses 5,2, fourrages 1,6 (retenu pour les dérobées de RGI : hypothèse à confirmer). Exsudats : 0,57 × les racines (Balesdent et al., 2011). Pomme de terre : tubercules 74 %, fanes 24 %, racines 2,5 % de la biomasse (Bolinder et al., 2015), MS des tubercules 21 %. Maïs ensilage et dérobées : partie aérienne exportée. Luzerne : valeurs fixes de la formation. Humidités et indices de récolte : valeurs usuelles retenues. Sans rendement saisi, le rendement type sert de valeur par défaut ; vous pouvez saisir directement vos MS. K2 selon la grille de la formation (calcaire &gt; 5 % : 0,45 ; 1,5 à 5 % : 0,7 ; sinon selon la texture), à valider avec l'agro-calculette K2 d'Aurea. Produits organiques : références AMG.</p>
+   <p><b>Couverts, dérobées et CIVE.</b> Humus = MS aérienne restituée × 0,15 + racines × 0,15. Même ISMO pour tous les couverts : 12 à 18 % pour les engrais verts, 15 % pour les racines de végétaux annuels (Collaud, 2014, Revue UFA, repris par le CDA). Le C/N ne change pas l'humus : il règle la part d'azote minéralisée et son délai (Arvalis). Racines des couverts, dérobées et CIVE : règle 70/30 du CDA, soit 1,5 t MS de racines pour 3 t MS de parties aériennes (racines = 0,5 × MS aérienne). MS aérienne : saisie, ou abaque hauteur × densité (Ver de terre production). La case humus peut être saisie directement, par exemple avec le résultat du calculateur MERCI.</p>
    <div id="tabRefs" class="scroll"></div>
   </details>
  </div>
@@ -199,9 +201,35 @@ const CULT=[
  ["pdt","Pomme de terre",.15,0,"p",0,0,0,45,"t/ha"],["autre","Autre culture (saisie libre)",.15,.15,"m",0,0,0,0,"q/ha"]];
 const C=Object.fromEntries(CULT.map(c=>[c[0],{id:c[0],nom:c[1],k1r:c[2],k1a:c[3],mode:c[4],h:c[5],ir:c[6],ar:c[7],ref:c[8],u:c[9]}]));
 const EXS=1.57; // racines + exsudats : rhizodéposition = 0,57 × racines (Balesdent et al., 2011)
-const COUV=[["","Pas de couvert ni dérobée",0],["trefle","Couvert trèfle (2 t MS/ha)",600],["feverole","Couvert féverole",700],["multileg","Couvert multi-légumineuses (8 t MS/ha)",850],["autre","Autre couvert (valeur MERCI)",0],["rgi","Dérobée RGI récoltée",-1],["rgileg","Dérobée RGI + légumineuses récoltée",-1]];
-const DER=c=>c.couv==="rgi"||c.couv==="rgileg";
-const humDer=c=>num(c.couvMs)/1.6*EXS*.15*1000;
+// couverts, dérobées et CIVE : nom, rapport racines (+ exsudats) / aérien, devenir par défaut, classe de C/N par défaut, MS par défaut
+const CV={
+ leg:["Couvert – légumineuses (trèfle, vesce, féverole…)",.5,"100","leg","3"],
+ cru:["Couvert – crucifères, phacélie (moutarde, radis…)",.5,"100","jeune","3"],
+ gra:["Couvert – graminées (avoine, seigle…)",.5,"100","jeune","3"],
+ mel:["Couvert – mélange multi-espèces",.5,"100","mel","3"],
+ rgi:["Dérobée RGI",.5,"0","jeune","4"],
+ rgileg:["Dérobée RGI + légumineuses",.5,"0","mel","4"],
+ civeh:["CIVE d'hiver (seigle, triticale ± vesce)",.5,"0","age","8"],
+ civee:["CIVE d'été (sorgho, maïs)",.5,"0","age","8"],
+ direct:["Saisie directe de l'humus (ex. résultat MERCI)"]};
+const COUVERT=k=>['leg','cru','gra','mel'].includes(k);
+const COUV=[["","Pas de couvert, dérobée ni CIVE"],...Object.entries(CV).map(([k,v])=>[k,v[0]])];
+// même ISMO pour tous les couverts : engrais vert 12 à 18 % (Collaud, 2014) ; racines de végétaux annuels 15 %
+const DEV=[["100","Restitué"],["ch","Exporté, chaume 1 t"],["0","Exporté"]];
+const K1CV=.15,K1RC=.15;
+// C/N : azote minéralisé et délai de restitution (Arvalis) – n'agit pas sur l'humus
+const CN=[["leg","Légumineuses pures (C/N < 15)","50 %","2 à 2,5 mois","< 15"],["mel","Mélange avec légumineuses (C/N 15 à 20)","40 %","3 à 4 mois","15 à 20"],["jeune","Espèces classiques jeunes (C/N 20 à 25)","30 %","4 mois","20 à 25"],["age","Espèces classiques âgées (C/N > 25)","moins de 25 %","plus de 4 mois","> 25"]];
+const RR=[["0.5","× 0,5 (70/30)"],["1","× 1 (50/50)"]];
+// abaque de biomasse aérienne (t MS/ha) selon la hauteur et la densité (Ver de terre production)
+const HT=[["","Hauteur…"],["0","10 cm"],["1","30 cm"],["2","50 cm"],["3","1 m"],["4","1,5 m"],["5","2 m"]];
+const DENS=[["0","Peu dense"],["1","Assez dense"],["2","Très dense"]];
+const PORT=[["t","Tendres"],["l","Ligneuses"]];
+const BIO={t:[[.5,.7,1],[1,1.5,2],[2,2.5,3],[3.5,4,4.5],[5,5.5,6],[7,7.5,8]],l:[[.7,1,1.3],[1.5,2,2.5],[2.5,3,4],[4.5,5,6],[7,8,9],[10,11,12]]};
+function cvCalc(c){const t=CV[c.couv];if(!t)return null;
+ if(c.couv==='direct')return {direct:true,h:num(c.cvH)};
+ const ms=num(c.cvMs),rr=.5,rac=ms*rr,dev=c.cvDev||t[2];
+ const res=dev==='100'?ms:dev==='ch'?Math.min(1,ms):0,auto=res*K1CV*1000+rac*K1RC*1000;
+ return {ms,rr,rac,res,dev,auto,h:c.cvHMan?num(c.cvH):auto,man:!!c.cvHMan,nom:t[0],cn:CN.find(x=>x[0]===(c.cvCN||t[3]))}}
 // produits : id, nom, MO kg/t, k1  (AMG ; MO = C × 1,72)
 const PRO=[["","Aucun",0,0],...[["Fumier bovin",80,.67],["Fumier ovin",120,.67],["Fumier porc",145,.61],["Fumier de cheval",135,.49],["Fumier de volailles",223,.46],
  ["Compost de déchets verts",121,.82],["Compost de fumier (sauf volaille)",123,.72],["Compost de fumier de volailles",110,.46],["Co-compost déchets verts + boue",124,.8],
@@ -224,14 +252,16 @@ let uid=1;const nid=()=>'c'+(uid++)+Math.random().toString(36).slice(2,5);
 const opts=(list,sel)=>list.map(o=>`<option value="${o[0]}"${String(o[0])===String(sel)?' selected':''}>${esc(o[1])}</option>`).join('');
 
 // ------------------------------------------------------------ état
-const camp=(o={})=>({id:nid(),cult:'ble',rdt:'',msr:'',msa:'',man:false,rest:'100',k1r:'',k1a:'',couv:'',couvKg:'',couvMs:'4',p1:'',d1:'',mo1:'',k11:'',p2:'',d2:'',mo2:'',k12:'',ts:'1',...o});
+const OLD={trefle:['leg','2'],feverole:['leg','3'],multileg:['leg','8'],autre:['direct','']};
+function migre(o){if(OLD[o.couv]){const [t,ms]=OLD[o.couv];o={...o,couv:t,cvMs:ms,cvDev:'100',cvH:o.couvKg||'',cvHMan:true}}else if((o.couv==='rgi'||o.couv==='rgileg')&&o.couvMs&&!o.cvMs)o={...o,cvMs:o.couvMs};return o}
+const camp=(o={})=>({id:nid(),cult:'ble',rdt:'',msr:'',msa:'',man:false,rest:'100',k1r:'',k1a:'',couv:'',cvMs:'',cvDev:'',cvCN:'',cvRr:'',cvHt:'',cvDen:'1',cvPort:'t',cvH:'',cvHMan:false,p1:'',d1:'',mo1:'',k11:'',p2:'',d2:'',mo2:'',k12:'',ts:'1',...migre(o)});
 function exemple(){
  const fi={p1:'p15',d1:'3',p2:'bouchons',d2:'0,5'};
  const act=[camp({cult:'ble',rdt:'70',msr:'2',msa:'3',man:true,...fi}),
-  camp({cult:'mais',rdt:'95',msr:'2',msa:'4',man:true,couv:'trefle',couvKg:'600',p1:'p15',d1:'2'}),
-  camp({cult:'haricot',rdt:'25',msr:'1,5',msa:'1,5',man:true,couv:'feverole',couvKg:'700'}),
+  camp({cult:'mais',rdt:'95',msr:'2',msa:'4',man:true,couv:'leg',cvMs:'2',cvDev:'100',cvH:'600',cvHMan:true,p1:'p15',d1:'2'}),
+  camp({cult:'haricot',rdt:'25',msr:'1,5',msa:'1,5',man:true,couv:'leg',cvMs:'3',cvDev:'100',cvH:'700',cvHMan:true}),
   camp({cult:'ble',rdt:'70',msr:'2',msa:'3',man:true,rest:'0',...fi}),
-  camp({cult:'lentille',rdt:'15',msr:'1,5',msa:'1,5',man:true,couv:'multileg',couvKg:'850'})];
+  camp({cult:'lentille',rdt:'15',msr:'1,5',msa:'1,5',man:true,couv:'mel',cvMs:'8',cvDev:'100',cvH:'850',cvHMan:true})];
  const sim=act.map(c=>({...c,id:nid()}));
  sim[0].ts='0.875';sim[3].ts='0.875';sim[3].rest='100';
  return {preset:true,parc:{nom:'Groie – exemple du guide',tex:'AL',prof:'0,30',caill:'30',da:'1,4',daMan:true,mo:'5',arg:'25',calc:'30',k2:'0,7',k2Man:true},act,sim};
@@ -258,10 +288,10 @@ function calcCamp(c,E){
  const k=C[c.cult],[ar,aa]=msAuto(c);
  const msr=c.man?num(c.msr):ar,msa=c.man?num(c.msa):aa;
  const k1r=c.cult==='autre'?num(c.k1r):k.k1r,k1a=c.cult==='autre'?num(c.k1a):k.k1a,rest=c.rest==='ch'?Math.min(1,msa)/(msa||1):num(c.rest)/100;
- const hr=msr*k1r*1000,ha=msa*rest*k1a*1000,hc=!c.couv?0:DER(c)?humDer(c):num(c.couvKg),I=hr+ha+hc;
+ const hr=msr*k1r*1000,ha=msa*rest*k1a*1000,cv=cvCalc(c),hc=cv?cv.h:0,I=hr+ha+hc;
  const pro=[1,2].map(n=>{const id=c['p'+n];if(!id)return null;const pr=P[id],mo=id==='autre'?num(c['mo'+n]):pr.mo,k1=id==='autre'?num(c['k1'+n]):pr.k1,d=num(c['d'+n]);return {nom:id==='autre'?'Autre produit':pr.nom,d,mo,k1,ht:mo*k1,h:d*mo*k1}}).filter(Boolean);
  const II=pro.reduce((s,x)=>s+x.h,0),coef=num(c.ts),III=E*coef,IV=Math.round(I)+Math.round(II)-Math.round(III);
- return {msr,msa,k1r,k1a,rest,hr,ha,hc,I,pro,II,coef,III,IV,der:DER(c),derMs:num(c.couvMs)};
+ return {msr,msa,k1r,k1a,rest,hr,ha,hc,I,pro,II,coef,III,IV,cv};
 }
 
 // ------------------------------------------------------------ rendu parcelle
@@ -303,18 +333,29 @@ function campHTML(c,i,side){
  </div>
  ${c.man?`<button type="button" class="raz" data-act="auto">↺ estimer la MS à partir du rendement</button>`:''}
  ${c.cult==='autre'?`<div class="g4"><label>K1 racines<input data-f="k1r" inputmode="decimal" value="${esc(fv(c.k1r))}"></label><label>K1 aérien<input data-f="k1a" inputmode="decimal" value="${esc(fv(c.k1a))}"></label></div>`:''}
- <div class="g2"><label>Couvert ou dérobée avant la culture<select data-f="couv">${opts(COUV,c.couv)}</select></label>${DER(c)?`<label>MS récoltée (t MS/ha)<input data-f="couvMs" inputmode="decimal" value="${esc(fv(c.couvMs))}"></label>`:`<label>Humus couvert (kg/ha)<input data-f="couvKg" inputmode="decimal" value="${esc(fv(c.couvKg))}" ${c.couv?'':'disabled'}></label>`}</div>
+ <div class="cvb"><label>Couvert, dérobée ou CIVE avant la culture<select data-f="couv">${opts(COUV,c.couv)}</select></label>${cvHTML(c)}</div>
  ${proF(1)}${proF(2)}
  <label>Travail du sol<select data-f="ts">${opts(TS,c.ts)}</select></label>
  <div class="calc" id="calc_${id}"></div>
  </article>`;
 }
+function cvHTML(c){const t=CV[c.couv];if(!t)return'';const r=cvCalc(c);
+ const hum=`<label>Humus apporté (kg/ha)<input data-f="cvH" inputmode="decimal" class="${r.man||r.direct?'':'auto'}" value="${esc(fv(r.man||r.direct?c.cvH:Math.round(r.auto)))}"></label>`;
+ if(r.direct)return `<div class="g4">${hum}</div>`;
+ return `<div class="g4"><label>MS aérienne (t MS/ha)<input data-f="cvMs" inputmode="decimal" class="${c.cvHt?'auto':''}" value="${esc(fv(c.cvMs))}" placeholder="${t[4]}"></label>
+ <label>Parties aériennes<select data-f="cvDev">${opts(DEV,r.dev)}</select></label>
+ ${hum}</div>
+ <div class="g4"><label>C/N à la destruction<select data-f="cvCN">${opts(CN.map(x=>[x[0],x[4]]),r.cn[0])}</select></label>
+ <label>Abaque MS<select data-f="cvHt">${opts(HT,c.cvHt)}</select></label>
+ ${c.cvHt?`<label>Densité<select data-f="cvDen">${opts(DENS,c.cvDen)}</select></label><label>Port<select data-f="cvPort">${opts(PORT,c.cvPort)}</select></label>`:''}</div>
+ ${c.cvHMan?`<button type="button" class="raz" data-act="cvauto">↺ recalculer l'humus</button>`:''}`}
 function renderSide(side){$('list_'+side).innerHTML=S[side].map((c,i)=>campHTML(c,i,side)).join('')}
 function calcHTML(r){
  const L=(c,t,v,cl='')=>`<div class="${cl}"><span class="bc">${c}</span><span>${t}</span><span class="num">${v}</span></div>`;
  let h=L('','<i>Racines + exsudats : '+fr(r.msr,2)+' t × '+fr(r.k1r,2)+' × 1 000</i>',fr(r.hr))
  +L('','<i>Aérien restitué : '+fr(r.msa*r.rest,2)+' t × '+fr(r.k1a,2)+' × 1 000</i>',fr(r.ha))
- +(r.hc?L('',r.der?'<i>Dérobée : '+fr(r.derMs,1)+' t MS / 1,6 × 1,57 × 0,15 × 1 000</i>':'<i>Couvert (MERCI)</i>',fr(r.hc)):'')
+ +(r.cv?L('',r.cv.direct?'<i>Couvert : humus saisi</i>':r.cv.man?'<i>'+esc(r.cv.nom.split(' (')[0])+' : humus saisi</i>':'<i>'+esc(r.cv.nom.split(' (')[0])+' : '+fr(r.cv.res,2)+' t × 0,15 + racines '+fr(r.cv.rac,2)+' t × 0,15</i>',fr(r.hc)):'')
+ +(r.cv&&!r.cv.direct?`<div><span></span><i>${esc(r.cv.cn[1])} : ${r.cv.cn[2]} de l'azote minéralisé, en ${r.cv.cn[3]}. Le C/N ne change pas l'humus.</i><span></span></div>`:'')
  +L('I','Entrées cultures',fr(r.I),'tot');
  h+=r.pro.map(p=>L('','<i>'+esc(p.nom)+' : '+fr(p.d,2)+' t × '+fr(p.mo,1)+' kg MO/t × '+fr(p.k1,2)+'</i>',fr(p.h))).join('');
  h+=L('II','Entrées produits organiques',fr(r.II),'tot')
@@ -330,6 +371,7 @@ function maj(){
  const out={};
  for(const side of['act','sim']){
   const rs=S[side].map(c=>{const r=calcCamp(c,R.E);const el=$('calc_'+c.id);if(el)el.innerHTML=calcHTML(r);
+   {const art=document.querySelector(`[data-id="${c.id}"]`),cv=cvCalc(c);if(art&&cv&&!cv.direct){const h=art.querySelector('[data-f=cvH]');if(h&&!cv.man&&document.activeElement!==h)h.value=fv(Math.round(cv.auto))}}
    if(!c.man){const art=document.querySelector(`[data-id="${c.id}"]`);if(art){const [a,b]=msAuto(c);for(const [f,v] of[['msr',a],['msa',b]]){const inp=art.querySelector(`[data-f="${f}"]`);if(inp&&document.activeElement!==inp)inp.value=fv(Math.round((v+1e-9)*100)/100)}}}
    return r});
   const tot=rs.reduce((s,r)=>s+r.IV,0),n=rs.length,moy=n?tot/n:0;
@@ -361,6 +403,8 @@ document.addEventListener('input',e=>{
  const c=S[art.dataset.side].find(x=>x.id===art.dataset.id),f=t.dataset.f;
  if(t.tagName==='SELECT')return;
  c[f]=t.value;
+ if(f==='cvH'){c.cvHMan=true;t.classList.remove('auto')}
+ if(f==='cvMs'&&c.cvHt){c.cvHt='';t.classList.remove('auto')}
  if(f==='msr'||f==='msa'){if(!c.man){const [a,b]=msAuto(c);c.msr=f==='msr'?t.value:String(Math.round((a+1e-9)*100)/100);c.msa=f==='msa'?t.value:String(Math.round((b+1e-9)*100)/100);c.man=true;art.querySelectorAll('[data-f=msr],[data-f=msa]').forEach(x=>x.classList.remove('auto'));
   if(!art.querySelector('[data-act=auto]'))art.querySelector('.g4').insertAdjacentHTML('afterend','<button type="button" class="raz" data-act="auto">↺ estimer la MS à partir du rendement</button>')}}
  maj();
@@ -372,8 +416,9 @@ document.addEventListener('change',e=>{
  const side=art.dataset.side,c=S[side].find(x=>x.id===art.dataset.id),f=t.dataset.f;
  c[f]=t.value;
  if(f==='cult'){c.man=false;c.rdt='';c.msr='';c.msa='';c.rest=C[c.cult].mode==='e'?'0':'100'}
- if(f==='couv'){const cv=COUV.find(x=>x[0]===t.value);c.couvKg=cv&&cv[2]>0?String(cv[2]):(t.value&&!DER(c)?c.couvKg:'');if(DER(c)&&!c.couvMs)c.couvMs='4'}
- if(['cult','couv','p1','p2'].includes(f)){renderSide(side);const n=document.querySelector(`[data-id="${c.id}"] [data-f="${f}"]`);n&&n.focus()}
+ if(f==='couv'){const t2=CV[t.value];c.cvHMan=false;c.cvH='';c.cvHt='';c.cvRr='';c.cvCN=t2&&t2[3]?t2[3]:'';c.cvDev=t2&&t2[2]?t2[2]:'';c.cvMs=t2&&t2[4]?t2[4]:''}
+ if(['cvHt','cvDen','cvPort'].includes(f)&&c.cvHt!==''){c.cvMs=String(BIO[c.cvPort||'t'][+c.cvHt][+(c.cvDen||1)])}
+ if(['cult','couv','p1','p2','cvHt','cvDen','cvPort'].includes(f)){renderSide(side);const n=document.querySelector(`[data-id="${c.id}"] [data-f="${f}"]`);n&&n.focus()}
  maj();
 });
 let undo=null,tt;
@@ -389,6 +434,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.act==='dup')L.splice(i+1,0,{...L[i],id:nid()});
   if(b.dataset.act==='up'&&i>0)[L[i-1],L[i]]=[L[i],L[i-1]];
   if(b.dataset.act==='auto'){L[i].man=false}
+  if(b.dataset.act==='cvauto'){L[i].cvHMan=false}
   renderSide(side);maj();return}
 });
 $('bCopie').onclick=()=>{const prev=JSON.stringify(S);S.sim=S.act.map(c=>({...c,id:nid()}));renderSide('sim');maj();toast('Rotation actuelle recopiée dans la simulation.',prev)};
@@ -397,13 +443,15 @@ $('bVider').onclick=()=>{const prev=JSON.stringify(S);charger(vide());tout();toa
 $('toastU').onclick=()=>{if(undo){charger(JSON.parse(undo));tout();undo=null}$('toast').style.display='none'};
 $('bCopier').onclick=async()=>{
  const {R,out}=last,p=S.parc;
- const rot=side=>S[side].map((c,i)=>{const r=out[side].rs[i];return `  ${i+1}. ${C[c.cult].nom}${DER(c)?' + dérobée':c.couv?' + couvert':''}${r.pro.length?' + '+r.pro.map(x=>x.nom+' '+fr(x.d,1)+' t').join(', '):''} : I ${fr(r.I)} + II ${fr(r.II)} – III ${fr(r.III)} = ${fs(r.IV)} kg/ha`}).join('\n');
+ const rot=side=>S[side].map((c,i)=>{const r=out[side].rs[i];return `  ${i+1}. ${C[c.cult].nom}${c.couv?' + '+CV[c.couv][0].split(' (')[0].toLowerCase():''}${r.pro.length?' + '+r.pro.map(x=>x.nom+' '+fr(x.d,1)+' t').join(', '):''} : I ${fr(r.I)} + II ${fr(r.II)} – III ${fr(r.III)} = ${fs(r.IV)} kg/ha`}).join('\n');
  const txt=`Bilan humique – ${p.nom||'parcelle'}\nTerre fine ${fr(R.A)} t/ha · MO ${fv(p.mo)} % · stock d'humus ${fr(R.C,1)} t/ha · K2 ${fr(R.k2,2)} % · pertes ${fr(R.E)} kg/ha/an\n\nRotation actuelle :\n${rot('act')}\n  Total ${fs(out.act.tot)} kg/ha, moyenne ${fs(out.act.moy)} kg/ha/an\n\nRotation simulée :\n${rot('sim')}\n  Total ${fs(out.sim.tot)} kg/ha, moyenne ${fs(out.sim.moy)} kg/ha/an\n\nGain : ${fs(out.sim.moy-out.act.moy)} kg d'humus/ha/an\n(Méthode du guide Cavac du bilan humique)`;
  try{await navigator.clipboard.writeText(txt);toast('Résumé copié dans le presse-papiers.')}catch(err){toast('Copie refusée par le navigateur.')}
 };
 
 // ------------------------------------------------------------ tableau de références
-$('tabRefs').innerHTML=`<table><thead><tr><th>Culture</th><th>K1 racines</th><th>K1 aérien</th><th>Humidité</th><th>IR</th><th>Aérien / racines</th><th>MS racines + exsudats / aérien au rendement type</th></tr></thead><tbody>${CULT.filter(c=>c[0]!=='autre').map(c=>{const [r,a]=msAuto({cult:c[0],rdt:''});return `<tr><td>${esc(c[1])}</td><td>${fr(c[2],2)}</td><td>${c[3]?fr(c[3],2):'–'}</td><td>${c[5]?fr(c[5]*100)+' %':'–'}</td><td>${c[6]?fr(c[6],2):'–'}</td><td>${c[7]?fr(c[7],1):'–'}</td><td>${fr(r,2)} / ${fr(a,2)} t (${fr(c[8])} ${c[9]})</td></tr>`}).join('')}</tbody></table>
+$('tabRefs').innerHTML=`<table><thead><tr><th>Type de couvert</th><th>Azote minéralisé</th><th>Délai de restitution</th></tr></thead><tbody>${CN.map(x=>`<tr><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td></tr>`).join('')}</tbody></table>
+<table><thead><tr><th>Biomasse aérienne (t MS/ha)</th><th colspan="3">Plantes vertes et tendres</th><th colspan="3">Plantes ligneuses et rigides</th></tr><tr><th>Hauteur</th><th>peu dense</th><th>assez dense</th><th>très dense</th><th>peu dense</th><th>assez dense</th><th>très dense</th></tr></thead><tbody>${HT.slice(1).map(([i,n])=>`<tr><td>${n}</td>${[...BIO.t[i],...BIO.l[i]].map(v=>`<td>${fr(v,1)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+<table><thead><tr><th>Culture</th><th>K1 racines</th><th>K1 aérien</th><th>Humidité</th><th>IR</th><th>Aérien / racines</th><th>MS racines + exsudats / aérien au rendement type</th></tr></thead><tbody>${CULT.filter(c=>c[0]!=='autre').map(c=>{const [r,a]=msAuto({cult:c[0],rdt:''});return `<tr><td>${esc(c[1])}</td><td>${fr(c[2],2)}</td><td>${c[3]?fr(c[3],2):'–'}</td><td>${c[5]?fr(c[5]*100)+' %':'–'}</td><td>${c[6]?fr(c[6],2):'–'}</td><td>${c[7]?fr(c[7],1):'–'}</td><td>${fr(r,2)} / ${fr(a,2)} t (${fr(c[8])} ${c[9]})</td></tr>`}).join('')}</tbody></table>
 <table><thead><tr><th>Produit organique</th><th>MO kg/t</th><th>k1</th><th>Humus kg/t</th></tr></thead><tbody>${PRO.filter(p=>p[0]&&p[0]!=='autre').map(p=>`<tr><td>${esc(p[1])}</td><td>${fr(p[2])}</td><td>${fr(p[3],2)}</td><td>${fr(p[2]*p[3])}</td></tr>`).join('')}</tbody></table>`;
 
 // ------------------------------------------------------------ démarrage
